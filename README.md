@@ -1,8 +1,8 @@
 # Retail Price Checker
 
-I built in-store Android price-check kiosks for a regional retail chain: **6,945 scans from October through 21 November 2026, 99.9% answered from its ERP**, with the API's ERP lookup averaging **15.9 ms**.
+I built in-store Android price-check kiosks for a regional retail chain. From October through 21 November 2026 they recorded **6,945 scans**, and its ERP returned a product or a clear "not found" for **99.9%** of them, with the API's ERP lookup averaging **15.9 ms**.
 
-I delivered the Kotlin kiosk app, the .NET API on the chain's Windows server, the SQL Server ERP integration, the installer and the handover end to end as the sole engineer. The design serves one kiosk per store across up to 30 stores on the chain's existing network. Two details mattered at the shelf: the same item can carry different prices by store and sale unit, and when a shopper scans a second item, a late reply for the first one must never take over the screen.
+I delivered the Kotlin kiosk app, the .NET API on the chain's Windows server, the SQL Server ERP integration, the installer and the handover end to end as the sole engineer. On 21 November three registered terminals were scanning across two branches; the central API is designed for up to 30 terminals on the chain's existing network. Two details mattered at the shelf: the same item can carry different prices by store and sale unit, and when a shopper scans a second item, a late reply for the first one must never take over the screen.
 
 ## At a glance
 
