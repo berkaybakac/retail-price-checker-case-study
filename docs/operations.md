@@ -1,19 +1,31 @@
 # Operations
 
-## Provision the server and the terminals
+## Read the production figures
 
-The Windows installer starts the service before the ERP connection is configured, so an operator can reach the setup panel. The panel tests the proposed SQL connection before saving it and protects the saved settings with Windows DPAPI. A failed save keeps the previous configuration.
+Live ERP lookups were reported by 12 October 2026. The 21 November 2026 export counted 6,945 retained API lookup outcomes by server receipt date through 16:26:41 Türkiye time (3,257 in October and 3,688 in November).
 
-Android provisioning sets the app as device owner, enables lock-task kiosk mode and registers it as the permanent Home app. A physical power-cycle check confirmed that the kiosk opens without a launcher prompt. On 4 November 2026, I provisioned ten blank terminals in the office in one batch, at 14–25 seconds of script time each after network and debugging setup; package and device-policy checks passed after reboot on both terminals I sampled.
+- **Outcome mix.** 6,196 product matches and 740 with no match (6,936 combined, 99.9%). Nine were classified as source unavailable, all in October. A matched product can have no priced units.
+- **Terminals.** Three registered terminals with two store assignments at export logged 68 outcomes that day. They accounted for 6,938 over the full window. A removed terminal logged seven. The design targets up to 30 terminals.
+- **Timing.** The API’s price-source call averaged 15.9 ms across all 6,945 outcomes. The timer excludes network transit between the kiosk and API, as well as screen rendering.
+
+## Provision the server and terminals
+
+On a fresh install, the service starts so staff can configure its ERP connection in the web panel. The panel tests SQL before saving the connection string with Windows DPAPI. Failed saves preserve the existing configuration.
+
+Provisioning makes the app device owner and permanent Home. Android lock-task keeps the terminal in the kiosk, which restarts after reboot.
 
 ## Update without cutting a scan short
 
-The kiosk downloads and stages an Android update while shoppers keep scanning. Immediately before committing the package, it checks again that the app is in focus and idle. In an office rehearsal, seven physical scans succeeded during a 125-second download; after installation the kiosk regained focus about 1.7 seconds after commit, and three more scans succeeded.
+Android stages updates while shoppers scan and checks focus and idle state before commit.
 
-The Windows service and the Android app ship independently. Before handover, I check the installer and package digests and verify the APK's application ID, version code and signer. On upgrade, the Windows installer stages the candidate and snapshots the event database; in an isolated Windows test, a failed activation restored the previous service and event database. Configuration database migrations and the external ERP sit outside that rollback.
+Windows and Android ship independently. I check digests and the APK ID, version code and signer. The Windows installer stages upgrades and snapshots the event database for rollback. Configuration migrations and ERP data stay outside rollback.
 
-## Read the production figures
+## Office verification
 
-The panel and its CSV export use the same summary, grouped by server receipt time on the Türkiye calendar. October recorded 3,257 scans; November added 3,688 by the 21 November 2026 cutoff. Of the 6,945, 6,938 came from terminals still registered at export and seven from a terminal removed earlier, which the report keeps in the fleet total. Store figures follow each terminal's assignment at export.
+On 28 September 2026, 107 of 110 physical scans produced the expected result with a test price source. The other three barcodes arrived short at Linux input. Across the 107 successes, the 95th percentile from first key to matching recorded virtual-display frame was 195 ms.
 
-A match means the ERP returned the product; the kiosk then shows only its priced units. The 15.9 ms field mean times the API's price-source call across all recorded outcomes; network transit to the kiosk and screen drawing fall outside that timer. For a shopper-facing check, I matched Linux key events to recorded display frames for 110 physical scans in the office against a test price source: 107 showed the expected result, and the other three barcodes were already short at Linux input.
+In a separate Android rehearsal that day, seven scans succeeded during a 125-second download and three after installation. Focus returned about 1.7 seconds after commit.
+
+On 2 October 2026 an isolated Windows rehearsal verified the previous release ID and HTTP 200 health after failed activation.
+
+On 4 November 2026, each of ten blank office terminals took 14–25 seconds of script time after network and debugging setup. After reboot, package, device-owner and Home readback passed on two sampled terminals.
